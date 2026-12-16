@@ -1,0 +1,198 @@
+:root:not([data-theme=black]){
+  --bg:#f3f8f6;--paper:#fff;--ink:#192f3b;--muted:#506873;--edge:#d4e5de;
+  --tint:#fff8df;--orange:#17735e;--apricot:#e3f4ee;--faint:#eef7f2;
+  --green:#13634e;--bad:#a23721;--dots:#cde0d7;--grid:#f8fcfa;
+  --code:#f9fcfb;--code-ink:#203544;--accent:#146553;
+  --button:#154c40;--on:#fff;--wash:#d6f4e8;--pop:#e9b84a;--code-accent:#83dfbf
+}
+:root[data-theme=black]{--button:#261404;--on:#141414;--wash:#302a13;--pop:var(--edge);--code-accent:var(--orange)}
+:root:not([data-theme=black]) button{color:var(--button)}
+:root:not([data-theme=black]) :is(button.primary,#ask,button[aria-pressed=true],button[aria-current=true],button:enabled:hover){
+  background:var(--orange);color:#fff;border-color:transparent
+}
+:root:not([data-theme=black]) :is(button.primary,#ask):hover{background:#0c604e}
+:root:not([data-theme=black]) :is(button,a,summary,textarea,select,input):focus-visible{outline-color:#41a987}
+:root:not([data-theme=black]) .brand span{background:#166452;color:#edfff7;border-color:#166452}
+:root:not([data-theme=black]) .sourcepane{border-color:var(--edge)}
+:root:not([data-theme=black]) .sourcepane :is(.panelhead,details){border-color:var(--edge);background:#eff7f3}
+:root:not([data-theme=black]) #source-label:before{background:#40ae8a}
+:root:not([data-theme=black]) #stdin{background:var(--code);color:var(--ink);border-color:#a0bdb3}
+:root:not([data-theme=black]) .comment{color:#63777b}
+:root:not([data-theme=black]) .kw{color:#096957}
+:root:not([data-theme=black]) .type{color:#315497}
+:root:not([data-theme=black]) .str{color:#8a4f15}
+:root:not([data-theme=black]) .num{color:#995219}
+:root:not([data-theme=black]) #paint .now,:root:not([data-theme=black]) #gutter .now{background:#fff1c4}
+:root:not([data-theme=black]) #gutter .now{color:#765606;box-shadow:inset 3px 0 #f8d478}
+:root:not([data-theme=black]) #source{caret-color:var(--ink)}
+:root:not([data-theme=black]) .vertex{border:2px solid #76aa96;background:#ebf9f1;box-shadow:0 3px 7px #235c4812}
+:root:not([data-theme=black]) .vertex.current,:root:not([data-theme=black]) .cell.selected,
+:root:not([data-theme=black]) .calls div:first-child{background:var(--orange);color:white;border-color:#14604d}
+:root:not([data-theme=black]) .edge{background:#4b7568}
+:root:not([data-theme=black]) .vertex.fresh{outline-color:var(--pop);background:#fff2c7;color:#513c0f;border-color:#dfaf45}
+.key span:last-child:before{border-color:var(--pop)}
+:root:not([data-theme=black]) .cell.window{box-shadow:0 4px 0 var(--pop)}
+:root:not([data-theme=black]) .bar-cell i{background:#8cd0b8}
+:root:not([data-theme=black]) .bar-cell i.hot{background:#24755e}
+:root:not([data-theme=black]) .line.active{background:#fff1c4;box-shadow:inset 3px 0 var(--pop)}
+#layout{display:grid;grid-template-columns:234px minmax(0,1fr);max-width:1760px;margin:auto}
+#curriculum{padding:26px 14px 45px;background:var(--paper);border-radius:0;border-width:0 1px 0 0;min-height:calc(100vh - 74px);align-self:stretch}
+#curriculum .titlebar{padding-inline:10px;font-size:1.04rem;letter-spacing:-.03em}
+#curriculum .titlebar button{padding:0 6px;font-size:1.05rem}
+#curriculum details{padding:4px 0 13px;border-bottom:1px solid var(--edge);margin-bottom:10px}
+#curriculum summary{padding:6px 10px 8px;font-size:.95rem}
+.sidebar-link{display:flex;gap:10px;padding:8px 8px 8px 16px;color:var(--muted);font-size:.875rem;align-items:center;line-height:1.4;border-radius:8px;margin-bottom:2px}
+.sidebar-link span:first-child{color:var(--accent);font-size:.8rem}
+.sidebar-link[aria-current=page],.sidebar-link:hover{background:var(--wash);color:var(--accent);font-weight:650}
+.collapsed #layout{grid-template-columns:minmax(0,1fr)}
+.collapsed #curriculum{display:none}
+#layout main{min-width:0;padding-inline:clamp(18px,2.1vw,40px)}
+.bar{max-width:1760px;padding-inline:clamp(14px,2.1vw,42px);justify-content:start}
+#tabs{margin:auto}
+#collapse{font-size:1.06rem;padding:6px 10px}
+.titlebar h1{font-size:2rem}
+#views button{font-size:.84rem;padding:6px 10px}
+.player .lineup{gap:6px}
+.player button,#speed{font-size:.87rem}
+.player button{padding:8px 11px}
+#speed{padding-left:8px;padding-right:28px}
+#sample{width:205px}
+#lesson-banner{background:var(--wash);padding:16px 20px;border-radius:14px;margin-bottom:18px;border:1px solid var(--edge);display:grid;gap:6px}
+#lesson-banner p{font-size:.96rem}
+#lesson-banner summary,.card summary{color:var(--accent)}
+#lesson-banner h2{font-size:1.16rem}
+.values code{border-radius:7px;padding:4px 9px;background:var(--paper);border:1px solid var(--edge);font-size:.86rem}
+.values .changed{background:var(--tint);border-color:var(--pop)}
+#table-browser{margin-block:10px;gap:5px}
+#table-browser button{padding:5px 8px;font-size:.83rem}
+#tutor{margin:0 0 0 auto;height:100dvh;max-height:100dvh;border-radius:18px 0 0 18px;width:470px}
+#reply{border-top:1px solid var(--edge);padding-top:12px}
+#memo{margin:auto}
+#tutor p,#advice p{margin-block:10px}
+.stat{display:grid;grid-template-columns:1fr 25% 48px;gap:10px;align-items:center;font-size:.91rem}
+.stat progress{width:100%;height:10px}
+#today details{margin-top:12px}
+#today .two{align-items:start}
+#today .cards .card:first-child{background:var(--wash)}
+#today .cards .card:last-child{background:var(--tint)}
+#today .metric{color:var(--accent)}
+.explain,.player{padding:13px 16px}
+.inspector{box-shadow:0 5px 12px #16382804}
+.pane{height:clamp(556px,calc(100vh - 248px),780px)}
+#learn .shell{grid-template-columns:215px minmax(0,1fr)}
+@media(prefers-reduced-motion:no-preference){
+  .vertex.fresh,.cell.selected,.values code.changed{animation:pop .22s ease-out}
+  @keyframes pop{from{opacity:.55;scale:.88}to{opacity:1;scale:1}}
+}
+@media(min-width:1001px) and (max-width:1280px){
+  #layout{grid-template-columns:202px minmax(0,1fr)}
+  #layout main{padding-inline:17px}
+  .bar{gap:12px}
+  #tabs{gap:16px}
+  .player button,#views button{padding:7px 8px;font-size:.8rem}
+  .player{padding:12px 9px}
+  #lab .lineup{gap:6px}
+  #lab .titlebar button{padding:8px 10px}
+  #lab .titlebar h1{font-size:1.75rem;margin-right:3px}
+  #sample{width:182px}
+  #learn .workbench{grid-template-columns:1fr}
+}
+@media(max-width:1120px){
+  .bar{justify-content:flex-start}
+  .tools{margin-left:auto}
+}
+@media(max-width:1000px){
+  #layout{display:block}
+  #curriculum{position:fixed;inset:0 auto 0 0;z-index:20;width:260px;overflow:auto;box-shadow:15px 0 60px #112e2b35}
+}
+@media(max-width:850px){
+  #learn .shell{grid-template-columns:minmax(0,1fr)}
+  .pane{height:580px}.sourcepane{height:390px}
+  #lab .titlebar{align-items:start}
+  .lab-top{display:grid}
+  #diagram{padding:12px}
+}
+@media(max-width:570px){
+  #layout main{padding-inline:12px}
+  .bar{gap:9px}
+  #lab .titlebar .lineup{flex:1 1 100%;gap:5px}
+  #sample{width:100%}
+  #lab .titlebar button{padding:8px 10px;font-size:.85rem}
+  #views{padding:7px 8px;gap:4px}
+  #views button,.player button,#speed{font-size:.79rem;padding:7px}
+  #speed{padding-right:24px}
+  .player{padding-inline:8px}
+  #lab .titlebar h1{margin-right:auto}
+  #diagram .drawing{margin:auto;zoom:.84}
+  #collapse,#ask,#theme{padding:6px 8px}
+  .card{min-width:0}
+  #lesson-banner{padding:12px}
+  #paint,#source{padding-left:7px}
+}
+@media(max-width:380px){
+ .brand{font-size:.98rem}.brand span{display:none}
+ .tools{gap:5px}.bar{gap:7px}
+ #lab .titlebar button{padding:8px}
+ #diagram .drawing{zoom:.76}
+}
+
+
+:root:not([data-theme=black]) :is(#gutter,#save-status,.sourcepane details span,.sourcepane details p,.lineno){color:#617779}
+:root:not([data-theme=black]) .sourcepane .panelhead strong{color:var(--ink)}
+:root:not([data-theme=black]) #source::selection{background:#22856744}
+:root:not([data-theme=black]) #paint .now{box-shadow:inset 0 -1px 0 #f6de90}
+:root:not([data-theme=black]) .sourcepane,.inspector{box-shadow:0 4px 18px #20473906}
+#offline {margin-bottom:18px}
+#diagram>.drawing,#diagram>.structure-heading,#diagram>.key{flex-shrink:0}
+#diagram>.key{padding-block:1px}
+#diagram .dotted{min-width:0}
+#diagram .structure-heading{min-width:0}
+#diagram .structure-heading strong {overflow-wrap:anywhere}
+#diagram .notice, #event-body {overflow-wrap:anywhere}
+@media(min-width:851px) and (max-height:865px){
+  .pane{height:clamp(571px,calc(100dvh - 218px),640px)}
+  #diagram{padding:12px;gap:8px}
+  .drawing{zoom:.9}
+}
+@media(max-width:620px){
+  #diagram .vertex{font-size:.97rem}
+  .titlebar .progress{flex-wrap:wrap}
+  .stat{grid-template-columns:minmax(0,1fr) 22% auto}
+  .row{min-width:0}
+  .lineup input,.lineup select{min-width:0}
+  #play,#speed,.player button{white-space:nowrap}
+  .inspector{height:614px}
+  #views button{flex-shrink:0}
+}
+
+#tutor a{text-decoration:underline;color:var(--accent)}
+#tutor details{margin-top:10px}
+#tutor #reply li{margin-block:16px}
+#tutor #reply input{max-width:130px}
+#tutor #reply ol{padding-inline-start:22px}
+#tutor #model-state:empty{display:none}
+
+#tutor{width:min(92vw,590px);max-height:90dvh;overscroll-behavior:contain}
+#tutor .mentor-context{display:flex;align-items:center;gap:7px;font-weight:500}
+#tutor .mentor-context input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+#tutor #model-choice{flex:1 1 165px;min-width:0;text-overflow:ellipsis}
+#tutor #model-state,#tutor #reply-state{font-size:.86rem;overflow-wrap:anywhere;margin-top:8px}
+#tutor #reply-state{color:var(--accent);font-weight:600}
+#tutor #reply-state:empty,#tutor #reply:empty{display:none}
+#tutor #reply:not(:empty){padding-top:12px;border-top:1px solid var(--edge)}
+#mentor-actions > button{flex:1}
+#tutor :is(#model-tools,#mentor-actions){gap:8px}
+#tutor #question-text{font-weight:400}
+@media(max-width:530px){
+  #tutor{padding:16px}
+  #tutor #mentor-actions select{flex:1 1 40%}
+  #tutor #mentor-actions button{flex-basis:100%}
+}
+#tutor #reply[aria-busy=true]:not(:empty){min-height:min(210px,32dvh)}
+
+.browser-info{font-size:.92rem;margin:12px 0;color:var(--muted);max-width:80ch}
+.browser-info summary,.browser-info a{color:var(--accent)}
+.browser-info a{text-decoration:underline}
+#connect-cmd{overflow-wrap:anywhere}
+#views button,.player button,#speed,#table-browser button{font-size:.875rem}
+@media(max-width:530px){#lab .titlebar .lineup{flex-wrap:wrap}#lab .titlebar .lineup button{flex:auto}#lab .titlebar h1{font-size:1.65rem}#lab .titlebar .switch{margin-left:auto}#views{padding:6px}#views button{padding:7px 6px}#speed{padding-left:5px;padding-right:25px}}

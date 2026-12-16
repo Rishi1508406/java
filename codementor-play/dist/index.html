@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A personal Java, DSA and SQL workspace with visual execution, coding drills and interview practice.">
+<title>CodeMentor · Play and learn</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script defer src="lessons.js"></script>
+<script defer src="foundations.js"></script>
+<script defer src="examples.js"></script>
+<script defer src="mastery.js"></script>
+<script defer src="app.js"></script>
+<script defer src="course.js"></script>
+<script defer src="diagrams.js"></script>
+<script defer src="recordings.js"></script>
+<script defer src="browser.js"></script>
+<script defer src="runner.js"></script>
+<script defer src="practice.js"></script>
+<script defer src="curriculum.js"></script>
+<script defer src="quests.js"></script>
+<script defer src="game-engine.js"></script>
+<script defer src="scenery.js"></script>
+<script defer src="game.js"></script>
+<script defer src="coach.js"></script>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header><div class="bar">
+<button id="collapse" aria-label="Toggle curriculum" title="Toggle curriculum" aria-controls="curriculum">☰</button><a class="brand" href="#game"><span aria-hidden="true">&gt;_</span>CodeMentor</a>
+<nav id="tabs" aria-label="Workspace">
+<a href="#game">Play</a><a href="#learn">Learn</a><a href="#lab">Code lab</a><a href="#practice">Arena</a><a href="#today">Dashboard</a><a href="#interview">Interview</a><a href="#projects">Projects</a><a href="#review">Review</a>
+</nav>
+<div class="tools"><button id="theme" aria-label="Toggle black and white theme" title="Switch theme">◐</button><button id="ask">Mentor</button></div>
+</div></header>
+<div id="layout">
+<aside id="curriculum" aria-label="Curriculum"></aside>
+<main>
+<section data-page="game" id="game" hidden></section>
+<dialog id="game-dialog"></dialog>
+<p id="offline" class="notice" hidden>Lesson preview · Play the recorded examples and try quizzes here. Open CodeMentor-Play.html to run your own programs and check submissions.</p>
+<section data-page="today" id="today" hidden></section>
+<section data-page="learn" id="learn" hidden>
+<div class="titlebar"><h1>Lessons</h1><div class="progress"><span id="progress-label"></span><progress id="progress" max="24" value="0" aria-labelledby="progress-label"></progress></div></div>
+<div class="shell">
+<aside aria-label="Course navigation"><div class="switch" aria-label="Learning tracks"><button id="java">Java</button><button id="dsa">DSA</button><button id="sql">SQL</button></div><p class="eyebrow curriculum">LESSONS</p><nav id="lessons"></nav></aside>
+<div class="lesson-main">
+<section class="intro"><p class="eyebrow" id="track"></p><h2 id="title"></h2><p id="about"></p></section>
+<section class="lab" aria-labelledby="lab-title">
+<div class="lab-top"><div><h2 id="lab-title">Execution lab</h2><p id="guide"></p></div><div id="inputs"></div></div>
+<p id="error" role="alert" hidden></p>
+<div class="workbench"><div class="editor"><div class="panel-heading"><span class="file-mark" aria-hidden="true">◈</span> <span id="file"></span></div><pre id="code"></pre></div>
+<div class="trace"><div class="panel-heading">Step result <span id="counter"></span></div><div class="readout" aria-live="polite" aria-atomic="true"><div id="result"></div><p id="explanation"></p></div></div></div>
+<div class="controls"><button id="prev">Previous</button><button id="next" class="primary">Next step</button><button id="reset">Restart</button><button id="load-example">Edit in code lab</button></div>
+</section>
+<section class="practice" aria-labelledby="practice-title"><div class="quiz-main"><h2 id="practice-title">Practice</h2><p id="question"></p><div id="answers" role="group" aria-labelledby="question"></div><p id="feedback" role="status"></p></div><button id="next-lesson">Next lesson</button></section>
+</div></div>
+<div id="more-topics" class="card"></div>
+</section>
+<section data-page="lab" id="lab" hidden>
+<div class="titlebar">
+<div class="lineup"><h1>Code lab</h1><div class="switch"><button id="run-java">Java</button><button id="run-sql">SQL</button></div></div>
+<div class="lineup"><select aria-label="Code example or saved draft" id="sample"></select>
+<button id="restore">Reset</button><button id="bookmark" aria-label="Bookmark and add notes">☆ Note</button><button id="run">Run code</button><button class="primary" id="visualize">Visualize</button></div>
+</div>
+<div id="lesson-banner" hidden></div>
+<div id="assignment" class="card" hidden></div>
+<div class="studio">
+<section class="pane sourcepane" aria-label="Code editor">
+<div class="panelhead"><strong id="source-label">Main.java</strong><span id="save-status"></span></div>
+<div class="editing">
+<div id="gutter" aria-hidden="true"></div>
+<div class="overlay"><pre id="paint" aria-hidden="true"></pre><textarea id="source" wrap="off" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off" aria-labelledby="source-label"></textarea></div>
+</div>
+<details id="stdin-wrap"><summary>Console input <span id="input-info"></span></summary><textarea id="stdin" rows="2" spellcheck="false" aria-label="Console input"></textarea></details>
+<details id="schema" hidden><summary>Database tables</summary>
+<div class="lineup" id="table-browser"></div><code>teams(id, name) · employees(id, name, team_id, salary, hired)<br>customers(id, name, city) · orders(id, customer_id, amount, status, ordered)<br>accounts(id, owner, opening_balance) · transactions(id, account_id, delta, posted)<br>students(name, dept, score)<br>departments(code, title)<br>books(id, title)<br>loans(book_id, student, returned)</code><p>SQLite resets each run. Use one statement at a time. In loans, 1 means returned and 0 means on loan.</p></details>
+</section>
+<section class="pane inspector" aria-label="Code visualization">
+<div id="views" class="panelhead"><button data-view="visual">Visualization</button><button data-view="vars">Variables</button><button data-view="stack">Stack</button><button data-view="result">Output</button></div>
+<div id="stage"><div id="diagram"></div><div id="run-result" hidden></div></div>
+<div class="explain"><strong id="event-title"></strong><p id="event-body"></p></div>
+<div class="player">
+<div class="slider"><span id="own-count"></span><input type="range" id="seek" min="0" max="0" value="0" aria-label="Execution step"></div>
+<div class="lineup"><button id="restart">Restart</button><button id="own-prev">Previous</button><button id="play">Play</button><select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select><button id="own-next" class="primary">Next step</button></div>
+</div>
+</section></div>
+<div class="below"><p id="tip"></p><span id="run-status" role="status"></span></div>
+<details class="browser-info"><summary>Browser support and desktop edition</summary>
+<p>Run and visualize your own practice code with the browser’s Java interpreter. It supports loops, arrays, Scanner input, recursion, trees, linked lists and common collection operations. The unedited Java demos use recorded JDK runs. Type checking, numeric edge cases and library support differ from the JDK.</p>
+<p>For multithreading, advanced Java libraries or a full compiler check, use the desktop edition. SQL runs in a fresh SQLite database. Drafts and progress stay in the current browser and are separate from your desktop copy.</p>
+<p><a href="lib/NOTICES.txt" target="_blank" rel="noopener">Software credits</a></p></details>
+<section id="test-results" class="card" hidden></section>
+</section>
+<section data-page="practice" id="practice" hidden></section>
+<section data-page="interview" id="interview" hidden></section>
+<section data-page="projects" id="projects" hidden></section>
+<section data-page="review" id="review" hidden></section>
+</main></div>
+<dialog id="memo"><div class="titlebar"><h2>Bookmark & notes</h2><button id="dismiss-note">Close</button></div>
+<p id="memo-title"></p><label>What should you remember?<textarea id="memo-text" rows="5"></textarea></label>
+<div class="lineup"><button id="save-note" class="primary">Save bookmark</button><button id="remove-note">Remove</button></div>
+</dialog>
+<dialog id="tutor">
+<div class="titlebar"><h2>Interview mentor</h2><button id="close">Close</button></div>
+<div id="hint-box" class="notice"></div>
+<div id="advice"></div><h3>Logic practice</h3>
+<p>Check answers and reveal hints in English or Telugu. No AI connection needed.</p>
+<button id="logic">Give me logic questions</button>
+<div id="local-mentor"><h3>Local AI</h3>
+<p>Quick gives a short answer. Detailed allows a longer walkthrough. Your questions go to Ollama on this device.</p>
+<details id="connect-help"><summary>Connect local AI</summary>
+<p>For the simplest setup, run Start-CodeMentor.bat on your laptop and <a href="http://127.0.0.1:8765/#lab" target="_blank" rel="noopener noreferrer">open the desktop edition</a> to use its AI mentor.</p>
+<p>To use Ollama directly here on Windows, quit Ollama from the system tray. In a fresh Command Prompt, run these two lines to allow this site for that session.</p>
+<pre id="connect-cmd"></pre>
+<p>Leave the terminal open, select Check Ollama, and allow the browser to connect to this device if it asks. Some browsers block local connections. You can always use the desktop edition instead.</p>
+<p>Use your installed coding model. For a smaller download, run <code>ollama pull qwen2.5-coder:1.5b</code> in a separate Command Prompt.</p>
+</details>
+<div class="lineup" id="model-tools"><select id="model-choice" aria-label="Local Ollama model"><option value="">Default model</option></select>
+<button id="check-ollama">Check Ollama</button></div>
+<p id="model-state" role="status"></p>
+<label for="question-text">Your question</label><textarea id="question-text" rows="3" maxlength="1500" placeholder="Why does my loop stop here?"></textarea>
+<label class="mentor-context"><input id="include-context" type="checkbox" checked> Include current code or lesson</label>
+<div class="lineup" id="mentor-actions"><select id="reply-mode" aria-label="Answer length"><option value="quick">Quick</option><option value="full">Detailed</option></select><select id="reply-lang" aria-label="Reply language"><option>English</option><option>తెలుగు</option></select><button id="send" class="primary">Ask about this</button><button id="stop-tutor" hidden>Stop</button></div>
+<p id="reply-state" role="status"></p>
+<div id="reply" aria-live="polite"></div>
+</div></dialog>
+</body></html>
