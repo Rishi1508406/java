@@ -23,8 +23,11 @@
 <script defer src="game-engine.js"></script>
 <script defer src="scenery.js"></script>
 <script defer src="game.js"></script>
+<script defer src="mentor-data.js"></script>
+<script defer src="mentor.js"></script>
 <script defer src="coach.js"></script>
 <link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="mentor.css">
 </head>
 <body>
 <header><div class="bar">
@@ -102,28 +105,60 @@
 <p id="memo-title"></p><label>What should you remember?<textarea id="memo-text" rows="5"></textarea></label>
 <div class="lineup"><button id="save-note" class="primary">Save bookmark</button><button id="remove-note">Remove</button></div>
 </dialog>
-<dialog id="tutor">
-<div class="titlebar"><h2>Interview mentor</h2><button id="close">Close</button></div>
-<div id="hint-box" class="notice"></div>
-<div id="advice"></div><h3>Logic practice</h3>
-<p>Check answers and reveal hints in English or Telugu. No AI connection needed.</p>
-<button id="logic">Give me logic questions</button>
-<div id="local-mentor"><h3>Local AI</h3>
-<p>Quick gives a short answer. Detailed allows a longer walkthrough. Your questions go to Ollama on this device.</p>
-<details id="connect-help"><summary>Connect local AI</summary>
-<p>For the simplest setup, run Start-CodeMentor.bat on your laptop and <a href="http://127.0.0.1:8765/#lab" target="_blank" rel="noopener noreferrer">open the desktop edition</a> to use its AI mentor.</p>
-<p>To use Ollama directly here on Windows, quit Ollama from the system tray. In a fresh Command Prompt, run these two lines to allow this site for that session.</p>
+<dialog id="tutor" aria-labelledby="coach-title">
+<div class="cm-head"><div class="cm-sigil" aria-hidden="true">✦</div><div><h2 id="coach-title">Interview mentor</h2><span id="cm-caption">Chat and mock interviews</span></div><button id="cm-clear">New chat</button><button aria-label="Close mentor" id="close">×</button></div>
+<div class="cm-config">
+<div class="cm-modes"><button id="cm-chat" aria-pressed="true">Ask a question</button><button id="cm-interview" aria-pressed="false">Interview me</button></div>
+<div class="cm-settings">
+<select id="cm-engine" aria-label="Answer source">
+<option value="guide">Study guide</option>
+<option value="openai">OpenAI · GPT</option>
+<option value="local">Local AI · Ollama</option>
+</select>
+<select id="reply-lang" aria-label="Reply language"><option>English</option><option>తెలుగు</option></select>
+<select id="reply-mode" aria-label="Answer length"><option value="quick">Quick</option><option value="full">Detailed</option></select>
+</div>
+<div id="cm-guide">Use the study guide for instant practice. <button id="cm-enable">Use OpenAI</button></div>
+<div id="cm-openai" class="cm-option" hidden>
+<p>OpenAI receives your message, recent chat and any code you choose to include. Sending uses the site owner’s API credit. Leave out private details.</p>
+<form id="cm-auth" autocomplete="off">
+<details class="cm-setup"><summary>Where do I get the code?</summary><p>Ask the site owner for a mentor access code. If you own this site, open the mentor backend on Render and select Environment. Save your API key as <code>OPENAI_API_KEY</code> and a different random password of 16–128 letters and numbers as <code>MENTOR_ACCESS_CODE</code>. After deployment, enter only that password below.</p></details>
+<label for="cm-access">Mentor access code</label><div class="cm-settings">
+<input type="password" id="cm-access" autocomplete="off" maxlength="128" placeholder="Access code only. Never an API key.">
+<button id="cm-unlock" type="submit">Connect</button></div>
+</form>
+<button type="button" id="cm-lock" hidden>Disconnect</button>
+</div>
+<div id="cm-local" class="cm-option" hidden>
+<details id="connect-help"><summary>Connect Ollama on this device</summary>
+<p>On Windows, quit Ollama from the system tray. In Command Prompt, allow this website for this session and start Ollama.</p>
 <pre id="connect-cmd"></pre>
-<p>Leave the terminal open, select Check Ollama, and allow the browser to connect to this device if it asks. Some browsers block local connections. You can always use the desktop edition instead.</p>
-<p>Use your installed coding model. For a smaller download, run <code>ollama pull qwen2.5-coder:1.5b</code> in a separate Command Prompt.</p>
+<p>Keep that window open. Click Check Ollama and allow access to this device if prompted. If you need a model, run <code>ollama pull qwen2.5-coder:1.5b</code> in another terminal.</p>
 </details>
-<div class="lineup" id="model-tools"><select id="model-choice" aria-label="Local Ollama model"><option value="">Default model</option></select>
-<button id="check-ollama">Check Ollama</button></div>
+<div class="lineup" id="model-tools"><select id="model-choice" aria-label="Local Ollama model"><option value="">Default model</option></select><button id="check-ollama">Check Ollama</button></div>
+</div>
 <p id="model-state" role="status"></p>
-<label for="question-text">Your question</label><textarea id="question-text" rows="3" maxlength="1500" placeholder="Why does my loop stop here?"></textarea>
-<label class="mentor-context"><input id="include-context" type="checkbox" checked> Include current code or lesson</label>
-<div class="lineup" id="mentor-actions"><select id="reply-mode" aria-label="Answer length"><option value="quick">Quick</option><option value="full">Detailed</option></select><select id="reply-lang" aria-label="Reply language"><option>English</option><option>తెలుగు</option></select><button id="send" class="primary">Ask about this</button><button id="stop-tutor" hidden>Stop</button></div>
+</div>
+<div id="cm-feed" tabindex="0" aria-label="Conversation">
+<div id="cm-welcome"><b>What do you want to learn?</b><p>Try a question or practice explaining an idea in an interview.</p>
+<div class="cm-pills" id="cm-prompts"></div>
+<details id="cm-lesson"><summary>Current exercise and hints</summary><div id="hint-box"></div><div id="advice"></div></details>
+</div>
+<div id="cm-round" hidden>
+<h3>Practice in three questions</h3><p>Explain your thinking. You can ask for a hint or retry each answer.</p>
+<div class="cm-settings"><select id="cm-subject" aria-label="Interview subject"><option>Java</option><option>DSA</option><option>SQL</option><option>HR</option></select><select id="cm-level" aria-label="Difficulty"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<button id="cm-start" class="primary">Start interview</button>
+<button id="cm-generate" hidden>Generate with AI</button>
+</div>
+<div id="cm-log" role="log" aria-label="Messages" aria-live="polite"></div>
+<div id="reply" hidden></div>
 <p id="reply-state" role="status"></p>
-<div id="reply" aria-live="polite"></div>
+</div>
+<div id="cm-bottom">
+<div id="cm-interview-actions" class="cm-pills" hidden><span id="cm-progress"></span><button id="cm-fresh" hidden>AI question</button><button id="cm-hint">Hint</button><button id="cm-example">Sample answer</button><button id="cm-next">Next question</button></div>
+<label id="cm-context" class="mentor-context"><input type="checkbox" id="include-context"> Include current code or lesson</label>
+<label id="cm-label" for="question-text">Your question</label>
+<textarea id="question-text" rows="2" maxlength="2400" placeholder="Ask about Java, DSA or SQL…"></textarea>
+<div class="cm-send"><button id="logic">Logic questions</button><button id="send" class="primary">Ask about this</button><button id="stop-tutor" hidden>Stop</button></div>
 </div></dialog>
 </body></html>

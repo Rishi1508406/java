@@ -70,6 +70,7 @@ setInterval(updateTimer,1000);
 function renderInterview(){
   const pageRoot=get('interview');
   pageRoot.replaceChildren(headerBlock('Mock interviews','Complete a timed coding round or rehearse your explanation. A timer keeps running as you move between screens.'));
+  if(!mock)pageRoot.append(aiMentor.intro());
   if(mock){
     const timer=node('strong');timer.id='timer';
     const live=box('card',box('titlebar',node('h2',mock.round+' round'),timer));

@@ -18,7 +18,7 @@ function browserRun(data,trace){
   });
 }
 const ollamaBase='http://127.0.0.1:11434/api/';
-const ollamaHelp='Ollama is unavailable in this browser. Use the desktop edition, or open Connect local AI for setup.';
+const ollamaHelp='Ollama could not connect on this device. The study guide is ready.';
 async function localModels(signal){
   const r=await fetch(ollamaBase+'tags',{signal,credentials:'omit',redirect:'error'});
   if(!r.ok)throw Error(ollamaHelp);
@@ -30,10 +30,7 @@ async function ollamaRequest(data,signal){
   if(error)throw Error(error);
   const model=data.model||defaultModel;
   if(!models.includes(model))throw Error('Click Check Ollama to choose an installed model.');
-  const instruction='Teach a programming beginner in '+(data.telugu?'Telugu':'simple English')+
-    '. Keep technical terms in English. Answer the question first. Give hints before a complete solution. If asked for practice, give questions without answers.'+
-    (data.quick?' Be concise. Use at most three sentences or one tiny example.':'');
-  const messages=[{role:'system',content:instruction},{role:'user',content:(data.context?'Context: '+data.context.slice(0,11000)+'\n':'')+'Question: '+data.question}];
+  const messages=data.messages;
   return fetch(ollamaBase+'chat',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',redirect:'error',
     signal,body:JSON.stringify({model,messages,stream:true,options:{num_predict:data.quick?192:800}})});
 }

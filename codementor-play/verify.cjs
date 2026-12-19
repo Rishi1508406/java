@@ -74,3 +74,35 @@ function verifyGame(sql){
  }
  console.log('Verified '+passed+' game routes in '+levels.length+' levels, plus starter and empty submissions.');
 }
+
+function checkMentor(){
+ load('lessons.js');load('foundations.js');
+ const guide=load('mentor-data.js',read('mentor-data.js')+'\ninterviewGuide');
+ assert.equal(guide.cards.length,36);
+ for(const topic of ['Java','DSA','SQL','HR']){
+  for(const difficulty of ['Beginner','Intermediate','Advanced']){
+   const bank=guide.round(topic,difficulty);
+   assert.equal(bank.length,3);
+   for(const c of bank){
+    assert.ok(c.answer&&c.te&&c.hint&&c.example&&c.question);
+    if(!c.link)continue;
+    const [name,n]=c.link.split('/');
+    if(n)assert.ok(load('lesson',name+'['+n+']'),c.link);
+    else assert.ok(load('example','examples['+JSON.stringify(name)+']'),c.link);
+   }
+  }
+ }
+ assert.match(guide.lookup('what is dsa').answer,/Data Structures and Algorithms/);
+ for(const [query,topic] of [['what is D.S.A.?','DSA'],['what is sql','SQL'],['binary search in java','Binary search'],['SQL joins','SQL joins'],['explain the Java main method','Java methods'],['Java Streams','Java Streams'],['array in dsa','Arrays'],['What is OOP in Java?','OOP'],['What is a BST?','Trees and BSTs'],['How does a linked list work?','Linked lists'],['what is a left join','SQL joins'],['self introduction','Self-introduction'],['time complexity','Complexity']]){
+   assert.equal(guide.lookup(query)?.topic,topic,query);
+ }
+ assert.equal(guide.lookup('which is your favourite colour'),null);
+ const ids=[...index.matchAll(/ id="([^"]+)"/g)].map(x=>x[1]);
+ for(const [,key] of read('mentor.js').matchAll(/(?:get|by)\('([^']+)'/g)){
+   if(key==='cm-')continue;assert.ok(ids.includes(key),'Missing control '+key);
+ }
+ assert.ok(!read('mentor.js').includes('OPENAI_API_KEY'));
+ console.log('Verified 36 interview cards, 12 rounds, study questions, lesson links and mentor controls.');
+}
+checkMentor();
+
